@@ -1,0 +1,33 @@
+{
+  "city_name": "Chennai Demo Network",
+  "data_notice": "Synthetic demonstration data placed on a Chennai-area map. Asset names, locations, populations, capacities, costs and dependency links are illustrative and do not represent verified Chennai utility infrastructure or actual service connections.",
+  "currency": "INR",
+  "nodes": [
+    {"id":"S01","name":"Demo Substation North","type":"substation","lat":13.0827,"lon":80.2707,"population_served":0,"hardening_cost_lakh":5.0,"criticality":"high","source":"synthetic_demo"},
+    {"id":"S02","name":"Demo Substation Central","type":"substation","lat":13.0604,"lon":80.2496,"population_served":0,"hardening_cost_lakh":4.0,"criticality":"high","source":"synthetic_demo"},
+    {"id":"S03","name":"Demo Substation South","type":"substation","lat":13.0358,"lon":80.2152,"population_served":0,"hardening_cost_lakh":4.5,"criticality":"high","source":"synthetic_demo"},
+    {"id":"P01","name":"Demo North Water Pump","type":"water_pump","lat":13.0913,"lon":80.2558,"population_served":0,"hardening_cost_lakh":2.5,"criticality":"high","source":"synthetic_demo","requirements":{"power":{"min_working":1}}},
+    {"id":"P02","name":"Demo Central Water Pump","type":"water_pump","lat":13.0542,"lon":80.2654,"population_served":0,"hardening_cost_lakh":2.0,"criticality":"medium","source":"synthetic_demo","requirements":{"power":{"min_working":1}}},
+    {"id":"P03","name":"Demo South Water Pump","type":"water_pump","lat":13.0215,"lon":80.2284,"population_served":0,"hardening_cost_lakh":2.2,"criticality":"medium","source":"synthetic_demo","requirements":{"power":{"min_working":1}}},
+    {"id":"W01","name":"Demo North Water Zone","type":"water_zone","lat":13.1031,"lon":80.2812,"population_served":18000,"hardening_cost_lakh":3.0,"criticality":"high","source":"synthetic_demo","requirements":{"water":{"min_working":1}}},
+    {"id":"W02","name":"Demo Central Water Zone","type":"water_zone","lat":13.0668,"lon":80.2781,"population_served":14000,"hardening_cost_lakh":2.5,"criticality":"medium","source":"synthetic_demo","requirements":{"water":{"min_working":1}}},
+    {"id":"W03","name":"Demo South Water Zone","type":"water_zone","lat":13.0127,"lon":80.2085,"population_served":11000,"hardening_cost_lakh":2.0,"criticality":"medium","source":"synthetic_demo","requirements":{"water":{"min_working":1}}},
+    {"id":"H01","name":"Demo North General Hospital","type":"hospital","lat":13.0745,"lon":80.2864,"population_served":0,"hardening_cost_lakh":6.0,"criticality":"high","source":"synthetic_demo","requirements":{"power":{"min_working":1},"water":{"min_working":1}}},
+    {"id":"H02","name":"Demo Central Community Hospital","type":"hospital","lat":13.0477,"lon":80.2442,"population_served":0,"hardening_cost_lakh":5.0,"criticality":"high","source":"synthetic_demo","requirements":{"power":{"min_working":1},"water":{"min_working":1}}},
+    {"id":"H03","name":"Demo South Emergency Hospital","type":"hospital","lat":13.0253,"lon":80.2397,"population_served":0,"hardening_cost_lakh":5.5,"criticality":"high","source":"synthetic_demo","requirements":{"power":{"min_working":1},"water":{"min_working":1}}}
+  ],
+  "edges": [
+    {"from":"S01","to":"P01","group":"power","label":"Power supply"},
+    {"from":"S02","to":"P02","group":"power","label":"Power supply"},
+    {"from":"S03","to":"P03","group":"power","label":"Power supply"},
+    {"from":"P01","to":"W01","group":"water","label":"Water supply"},
+    {"from":"P02","to":"W02","group":"water","label":"Water supply"},
+    {"from":"P03","to":"W03","group":"water","label":"Water supply"},
+    {"from":"S02","to":"H01","group":"power","label":"Backup power connection (illustrative)"},
+    {"from":"S02","to":"H02","group":"power","label":"Power supply"},
+    {"from":"S03","to":"H03","group":"power","label":"Power supply"},
+    {"from":"W01","to":"H01","group":"water","label":"Water supply"},
+    {"from":"W02","to":"H02","group":"water","label":"Water supply"},
+    {"from":"W03","to":"H03","group":"water","label":"Water supply"}
+  ]
+}
